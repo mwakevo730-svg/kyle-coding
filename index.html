@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Supplier Billing Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Water Supplier Toolkit</p>
+        <h1>Meter Billing &amp; Collections</h1>
+        <p class="lead">
+          Register customers, track meter numbers, generate bills, and record payments in one place.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h2>Today</h2>
+        <dl>
+          <div>
+            <dt>Registered customers</dt>
+            <dd id="statCustomers">0</dd>
+          </div>
+          <div>
+            <dt>Total billed</dt>
+            <dd id="statBilled">0</dd>
+          </div>
+          <div>
+            <dt>Total collected</dt>
+            <dd id="statCollected">0</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Register a customer</h2>
+        <form id="registerForm">
+          <label>
+            Full name
+            <input type="text" name="name" placeholder="Jane Mwangi" required />
+          </label>
+          <label>
+            Meter number
+            <input type="text" name="meter" placeholder="MT-024584" required />
+          </label>
+          <label>
+            Location / Zone
+            <input type="text" name="zone" placeholder="Zone A - South" required />
+          </label>
+          <label>
+            Phone number
+            <input type="tel" name="phone" placeholder="+254 700 000 000" required />
+          </label>
+          <label>
+            Opening balance (optional)
+            <input type="number" name="balance" placeholder="0" min="0" step="0.01" />
+          </label>
+          <button type="submit">Add customer</button>
+          <p class="form-hint" id="registerMessage"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Create a bill</h2>
+        <form id="billForm">
+          <label>
+            Meter number
+            <input type="text" name="meter" placeholder="MT-024584" required />
+          </label>
+          <label>
+            Billing period
+            <input type="text" name="period" placeholder="May 2024" required />
+          </label>
+          <label>
+            Consumption (m³)
+            <input type="number" name="usage" placeholder="0" min="0" step="0.01" required />
+          </label>
+          <label>
+            Amount billed
+            <input type="number" name="amount" placeholder="0" min="0" step="0.01" required />
+          </label>
+          <label>
+            Due date
+            <input type="date" name="due" required />
+          </label>
+          <button type="submit">Generate bill</button>
+          <p class="form-hint" id="billMessage"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Record a payment</h2>
+        <form id="paymentForm">
+          <label>
+            Meter number
+            <input type="text" name="meter" placeholder="MT-024584" required />
+          </label>
+          <label>
+            Amount paid
+            <input type="number" name="amount" placeholder="0" min="0" step="0.01" required />
+          </label>
+          <label>
+            Payment method
+            <select name="method" required>
+              <option value="">Select method</option>
+              <option value="Cash">Cash</option>
+              <option value="Mobile money">Mobile money</option>
+              <option value="Bank transfer">Bank transfer</option>
+            </select>
+          </label>
+          <label>
+            Reference / Receipt no.
+            <input type="text" name="reference" placeholder="RCPT-1102" required />
+          </label>
+          <button type="submit">Add payment</button>
+          <p class="form-hint" id="paymentMessage"></p>
+        </form>
+      </section>
+
+      <section class="panel span-two">
+        <div class="panel-header">
+          <h2>Customer ledger</h2>
+          <div class="search">
+            <input type="search" id="searchInput" placeholder="Search by name, meter, or zone" />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Meter</th>
+                <th>Zone</th>
+                <th>Phone</th>
+                <th>Open balance</th>
+                <th>Outstanding</th>
+                <th>Latest bill</th>
+                <th>Last payment</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody">
+              <tr>
+                <td colspan="8" class="empty">No customers yet. Add one above to get started.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel span-two">
+        <h2>Recent activity</h2>
+        <div id="activityFeed" class="activity">
+          <p class="empty">No activity yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        This prototype stores data in your browser. Integrate with your billing system to connect to
+        real customer accounts and automated SMS delivery.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
